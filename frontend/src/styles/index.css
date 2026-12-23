@@ -1,0 +1,257 @@
+@import "tailwindcss";
+
+@theme {
+  /* Warm paper editorial palette */
+  --color-canvas: #F6F4EF;
+  --color-surface: #FCFBFA;
+  --color-surface-muted: #EFECE5;
+  --color-surface-elevated: #FFFFFF;
+  --color-ink: #141B26;
+  --color-ink-secondary: #434E5E;
+  --color-ink-muted: #667182;
+  --color-ink-subtle: #8C95A3;
+  --color-line: #E2DDD2;
+  --color-line-strong: #CCC5B7;
+
+  /* Restrained Oxford academic teal accent */
+  --color-accent: #1B4D54;
+  --color-accent-hover: #143C42;
+  --color-accent-soft: #E8F0F0;
+  --color-accent-ink: #12373C;
+
+  /* Semantic state tones */
+  --color-status-available: #1E6B47;
+  --color-status-available-bg: #E8F4EE;
+  --color-status-limited: #8E5B13;
+  --color-status-limited-bg: #FBF2E1;
+  --color-status-unavailable: #8F2D2A;
+  --color-status-unavailable-bg: #F8EAE9;
+  --color-status-info: #234E70;
+  --color-status-info-bg: #E9F0F6;
+
+  /* Typography */
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii */
+  --radius-control: 0.375rem;
+  --radius-panel: 0.625rem;
+  --radius-sheet: 0.875rem;
+}
+
+:root {
+  color-scheme: light;
+  font-family: var(--font-sans);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  overflow-x: clip;
+}
+
+/* Subtle paper diagonal grid texture for light-mode-paper-technical feel */
+.paper-texture {
+  background-image:
+    linear-gradient(to right, rgba(20, 27, 38, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 27, 38, 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.paper-diagonal {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(20, 27, 38, 0.018),
+    rgba(20, 27, 38, 0.018) 1px,
+    transparent 1px,
+    transparent 12px
+  );
+}
+
+/* MengTo Beautiful Shadows — neutral layered elevation */
+.shadow-paper-sm {
+  box-shadow:
+    0px 2px 3px -1px rgba(20, 27, 38, 0.08),
+    0px 1px 0px 0px rgba(25, 28, 33, 0.02),
+    0px 0px 0px 1px rgba(25, 28, 33, 0.07);
+}
+
+.shadow-paper-md {
+  box-shadow:
+    0px 0px 0px 1px rgba(20, 27, 38, 0.06),
+    0px 1px 1px -0.5px rgba(20, 27, 38, 0.05),
+    0px 3px 3px -1.5px rgba(20, 27, 38, 0.05),
+    0px 6px 6px -3px rgba(20, 27, 38, 0.05),
+    0px 12px 12px -6px rgba(20, 27, 38, 0.045),
+    0px 24px 24px -12px rgba(20, 27, 38, 0.04);
+}
+
+.shadow-paper-lg {
+  box-shadow:
+    0 2.8px 2.2px rgba(20, 27, 38, 0.03),
+    0 6.7px 5.3px rgba(20, 27, 38, 0.042),
+    0 12.5px 10px rgba(20, 27, 38, 0.05),
+    0 22.3px 17.9px rgba(20, 27, 38, 0.06),
+    0 41.8px 33.4px rgba(20, 27, 38, 0.07),
+    0 100px 80px rgba(20, 27, 38, 0.09);
+}
+
+/* Tactile book cover cloth texture & spine shading */
+.book-cover-cloth {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    inset 10px 0 14px -8px rgba(0, 0, 0, 0.34),
+    inset 2px 0 0 rgba(255, 255, 255, 0.14),
+    inset -1px 0 0 rgba(0, 0, 0, 0.18),
+    0 1px 2px rgba(20, 27, 38, 0.12),
+    0 8px 18px -6px rgba(20, 27, 38, 0.18);
+}
+
+.book-cover-cloth::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.02) 0px,
+      rgba(0, 0, 0, 0.02) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  pointer-events: none;
+}
+
+.book-cover-cloth::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 11px;
+  width: 1px;
+  background: rgba(0, 0, 0, 0.22);
+  box-shadow: 1px 0 0 rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+
+.book-cover-compact::after {
+  left: 7px;
+}
+
+/* Tabular figures for ISBNs, call numbers, counts, years */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus ring consistency */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Offscreen animation pause support (optimize-web-animations) */
+main > section.is-offscreen .motion-ambient,
+.motion-ambient.is-offscreen,
+main > section.is-offscreen .skeleton-shimmer::after,
+.skeleton-shimmer.is-offscreen::after {
+  animation-play-state: paused !important;
+}
+
+/* Subtle shimmer for loading skeletons */
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: #EAE6DC;
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Subtle reveal transitions respecting reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer::after {
+    animation: none;
+  }
+  .word-reveal__word {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Refined thin scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 27, 38, 0.18);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 27, 38, 0.3);
+}
+
+/* Staggered word reveal utility (MengTo staggered-word-reveal) */
+.word-reveal {
+  visibility: visible;
+}
+
+.word-reveal__word {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--word-index, 0) * 0.055s);
+}
+
+.word-reveal.is-visible .word-reveal__word {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
